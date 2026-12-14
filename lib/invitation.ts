@@ -50,7 +50,7 @@ export const invitation = {
   closing: "Your presence will add so much joy to our celebration",
   compliments: "Ammar Abbas Patrawala",
   whatsapp: "919183565253",
-  song: "https://media.aavjoo.in/songs/uploads/b562be5d-e18e-4f9b-83e8-0bae6ea579eb.mp3",
+  song: "/wedding-song.mp3",
   photo: {
     src: "https://media.aavjoo.in/photos/moments/57920cb3-5831-4853-8531-d1a751591b6c.jpg",
     alt: "Mohammed and Fatema",

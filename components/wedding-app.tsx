@@ -53,7 +53,7 @@ export function WeddingApp() {
 
   return (
     <>
-      <audio ref={audioRef} src={invitation.song} loop preload="auto" />
+      <audio ref={audioRef} src={invitation.song} loop preload="auto" playsInline />
       {phase !== "open" ? <Envelope opening={phase === "opening"} onOpen={openInvite} /> : null}
       {phase === "open" ? (
         <InvitationCard playing={playing} onToggleMusic={toggleMusic} />
