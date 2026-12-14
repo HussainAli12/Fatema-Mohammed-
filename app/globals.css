@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+:root {
+  --page: #efe6d4;
+  --paper: #f0e7d5;
+  --ink: #4f4020;
+  --soft: #6a5b38;
+  --gold: #b19254;
+  --gold-deep: #8a6840;
+  --cream: #fbf7ef;
+  --pill: #e8dcc1;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-gold: var(--gold);
+  --font-serif: var(--font-cormorant);
+  --font-label: var(--font-cinzel);
+  --font-script: var(--font-vibes);
+  --font-pinyon: var(--font-pinyon);
+  --font-arabic: var(--font-naskh);
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* One portrait sheet on every screen: full width on phones, a centered card on tablets and desktops. */
+.invite-sheet {
+  width: min(100%, 40rem);
+  max-width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.paper {
+  background-color: var(--paper);
+  background-image: url("/paper-texture.jpg");
+  background-size: 720px auto;
+}
+
+
+.font-script {
+  font-family: var(--font-vibes), cursive;
+}
+
+.font-pinyon {
+  font-family: var(--font-pinyon), cursive;
+}
+
+.font-label {
+  font-family: var(--font-cinzel), serif;
+}
+
+.font-serif {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-arabic {
+  font-family: var(--font-naskh), "Geeza Pro", serif;
+}
+
+/* Matches the envelope photo: tall enough to cover the sheet, top-aligned, so the flap point stays put. */
+.envelope-art {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: max(100%, calc(100cqw * 1536 / 864));
+  aspect-ratio: 864 / 1536;
+  transform: translateX(-50%);
+}
+
+.seal-idle {
+  animation: seal-idle 2.6s ease-in-out infinite;
+}
+
+.flap-open {
+  animation: flap-open 1.15s cubic-bezier(0.45, 0, 0.75, 0.4) forwards;
+}
+
+.seal-pop {
+  animation: seal-pop 0.45s ease forwards;
+}
+
+.envelope-lift {
+  animation: envelope-lift 2.6s ease forwards;
+}
+
+.envelope-leave {
+  animation: envelope-leave 0.7s 1.9s ease forwards;
+}
+
+.inner-glow {
+  background: radial-gradient(70% 60% at 50% 85%, rgba(255, 236, 180, 1), rgba(255, 222, 150, 0.5) 50%, transparent 80%);
+  opacity: 0;
+  animation: inner-glow 0.6s 0.55s ease forwards;
+}
+
+.flap-shine {
+  background: linear-gradient(180deg, transparent 45%, rgba(255, 246, 220, 0.75));
+  opacity: 0;
+  animation: inner-glow 0.6s 0.3s ease forwards;
+}
+
+.names-away {
+  animation: names-away 0.4s ease forwards;
+}
+
+.light-burst {
+  background: radial-gradient(closest-side, #fffaf0, #fbe6ad 45%, rgba(246, 214, 140, 0.4) 70%, transparent);
+  opacity: 0;
+  animation: light-burst 1.6s 0.95s ease-in forwards;
+}
+
+.gold-streak {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  filter: drop-shadow(0 0 1.2px #fff3cf);
+  animation: gold-streak 1.4s ease-out forwards;
+}
+
+.spark,
+.petal {
+  opacity: 0;
+  animation: spark-fly 1.3s ease-out forwards;
+}
+
+.card-arrive {
+  animation: card-arrive 1.15s ease both;
+}
+
+@keyframes seal-idle {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+@keyframes flap-open {
+  0%,
+  18% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+  92% {
+    transform: rotateX(92deg);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(92deg);
+    opacity: 0;
+  }
+}
+
+@keyframes seal-pop {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.04);
+    opacity: 0;
+  }
+}
+
+@keyframes envelope-lift {
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes envelope-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes inner-glow {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes names-away {
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes light-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(5.5);
+  }
+}
+
+@keyframes gold-streak {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  60% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes spark-fly {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--spark-x)), calc(-50% + var(--spark-y))) scale(1);
+  }
+}
+
+@keyframes card-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flap-open,
+  .seal-pop,
+  .seal-idle,
+  .envelope-lift,
+  .envelope-leave,
+  .inner-glow,
+  .flap-shine,
+  .names-away,
+  .light-burst,
+  .gold-streak,
+  .spark,
+  .petal,
+  .card-arrive {
+    animation: none;
+  }
+}
