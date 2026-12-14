@@ -273,3 +273,256 @@ body {
     animation: none;
   }
 }
+
+/* ---------- Card details ---------- */
+
+:focus-visible {
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #e8dcc1;
+  color: var(--ink);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Scroll reveals ---------- */
+
+.r {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(6px);
+  transition:
+    opacity 0.9s ease,
+    transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.9s ease,
+    letter-spacing 1.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    clip-path 1.4s cubic-bezier(0.6, 0, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+
+.r.is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Capitals open out from tight to their final tracking. */
+.r-track {
+  letter-spacing: 0.02em !important;
+  transform: none;
+}
+
+.r-track.is-in {
+  letter-spacing: revert-layer !important;
+}
+
+/* Script lines are written in, left to right, like ink. */
+.r-ink {
+  clip-path: inset(-20% 99% -20% 0);
+  transform: translateY(6px);
+  filter: blur(2px);
+}
+
+.r-ink.is-in {
+  clip-path: inset(-20% -10% -20% -10%);
+}
+
+.r-gold.is-in {
+  animation: gold-glint 2.4s calc(var(--d, 0ms) + 0.6s) ease both;
+}
+
+.r-zoom {
+  transform: scale(0.82);
+}
+
+.r-left {
+  transform: translateX(-34px);
+}
+
+.r-right {
+  transform: translateX(34px);
+}
+
+.r-tile {
+  transform: translateY(16px) scale(0.9);
+}
+
+.r-drop {
+  transform: translateY(-40px) rotate(-7deg);
+  transform-origin: 50% 0;
+}
+
+/* The divider draws outward from its diamond. */
+.r-rule {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.rule-line {
+  transform: scaleX(0);
+  transition: transform 1.2s cubic-bezier(0.6, 0, 0.2, 1) var(--d, 0ms);
+}
+
+.rule-line-l {
+  transform-origin: right;
+}
+
+.rule-line-r {
+  transform-origin: left;
+}
+
+.rule-gem {
+  scale: 0;
+  transition: scale 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d, 0ms);
+}
+
+.r-rule.is-in .rule-line {
+  transform: scaleX(1);
+}
+
+.r-rule.is-in .rule-gem {
+  scale: 1;
+}
+
+.tick {
+  animation: tick 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.drift {
+  opacity: 0;
+  animation-name: drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.sway {
+  animation: sway 7s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  50% {
+    rotate: 1.4deg;
+  }
+}
+
+@keyframes gold-glint {
+  0%,
+  100% {
+    text-shadow: none;
+  }
+  40% {
+    text-shadow:
+      0 0 14px rgba(245, 214, 140, 0.9),
+      0 0 2px #fff3cf;
+  }
+}
+
+@keyframes tick {
+  from {
+    opacity: 0;
+    transform: translateY(-35%);
+  }
+}
+
+@keyframes drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(28px, 52svh, 0) rotate(200deg);
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-12px, 104svh, 0) rotate(400deg);
+  }
+}
+
+.hint-bob {
+  animation: hint-bob 2.4s ease-in-out infinite;
+}
+
+.music-spin {
+  animation: music-spin 6s linear infinite;
+}
+
+.lightbox-in {
+  animation: lightbox-in 0.3s ease both;
+}
+
+.polaroid {
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+@keyframes hint-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes music-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .r,
+  .rule-line,
+  .rule-gem {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: none;
+    scale: 1;
+    transition: none;
+  }
+
+  .drift {
+    display: none;
+  }
+
+  .r-gold.is-in,
+  .sway,
+  .tick,
+  .hint-bob,
+  .music-spin,
+  .lightbox-in {
+    animation: none;
+  }
+}
