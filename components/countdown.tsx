@@ -31,10 +31,12 @@ export function Countdown({ targetIso }: { targetIso: string }) {
       {units.map((label, index) => (
         <div
           key={label}
-          className="rounded-xl border border-[#b19254]/30 bg-[#fbf7ef]/90 px-1 py-3 text-center shadow-[0_8px_18px_rgba(90,70,30,0.05)]"
+          className="r r-tile rounded-xl border border-[#b19254]/30 bg-[#fbf7ef]/90 px-1 py-3 text-center shadow-[0_8px_18px_rgba(90,70,30,0.05)]"
         >
           <p className="font-serif text-[clamp(22px,7cqw,36px)] leading-none tabular-nums">
-            {String(shown[index]).padStart(2, "0")}
+            <span key={shown[index]} className="tick inline-block">
+              {String(shown[index]).padStart(2, "0")}
+            </span>
           </p>
           <p className="font-label mt-2 text-[8px] tracking-[0.16em] uppercase text-[#6a5b38]">
             {label}

@@ -83,7 +83,7 @@ export function Envelope({
               onClick={onOpen}
               disabled={opening}
               aria-label="Tap the seal to open"
-              className={`absolute top-[61.8%] left-1/2 z-20 size-[20cqw] -mt-[10cqw] -ml-[10cqw] cursor-pointer disabled:cursor-default ${opening ? "seal-pop" : "seal-idle"}`}
+              className={`absolute top-[61.8%] left-1/2 z-20 size-[20cqw] -mt-[10cqw] -ml-[10cqw] cursor-pointer rounded-full disabled:cursor-default ${opening ? "seal-pop" : "seal-idle"}`}
             >
               <WaxSeal />
             </button>
@@ -109,9 +109,9 @@ export function Envelope({
           disabled={opening}
           className={`font-serif absolute bottom-[max(1.35rem,env(safe-area-inset-bottom))] left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#3c342c] px-[clamp(1rem,4cqw,1.4rem)] py-[clamp(0.7rem,2cqw,0.9rem)] text-[clamp(13px,3.4cqw,17px)] whitespace-nowrap text-[#f6efe2] shadow-[0_8px_18px_rgba(40,30,10,0.28)] transition active:scale-95 disabled:opacity-0 ${opening ? "pointer-events-none" : ""}`}
         >
-          <span aria-hidden className="text-[17px] leading-none">
-            👆
-          </span>
+          <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+            <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0v3.5a6 6 0 0 1-6 6h-.6a5 5 0 0 1-3.9-1.9L4.6 15a1.5 1.5 0 0 1 2.3-1.9L9 15" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
           Tap the seal to open
         </button>
       </div>

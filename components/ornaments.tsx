@@ -7,7 +7,7 @@ export function Ornaments() {
       <div className="absolute inset-[3.6cqw] border" style={{ borderColor: `${GOLD}55` }} />
 
       <div
-        className="absolute top-0 left-0 aspect-[470/560] w-[34cqw] origin-top-left"
+        className="sway absolute top-0 left-0 aspect-[470/560] w-[34cqw] origin-top-left"
         style={{
           maskImage: "radial-gradient(120% 115% at 0 0, #000 52%, transparent 80%)",
           WebkitMaskImage: "radial-gradient(120% 115% at 0 0, #000 52%, transparent 80%)",
