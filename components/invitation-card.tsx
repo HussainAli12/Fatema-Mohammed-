@@ -171,7 +171,7 @@ export function InvitationCard({
               type="button"
               aria-label="Open photo 1 of 1"
               onClick={() => setPhotoOpen(true)}
-              className="mx-auto block w-[210px] overflow-hidden rounded-md"
+              className="mx-auto block w-[210px] -rotate-2 bg-[#fffdf8] px-2.5 pt-2.5 pb-9 shadow-[0_12px_24px_rgba(70,50,20,0.18)]"
             >
               <Image
                 src="/couple.jpg"

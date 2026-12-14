@@ -49,7 +49,7 @@ const naskh = Noto_Naskh_Arabic({
 export const metadata: Metadata = {
   title: "Fatema & Mohammed · Wedding Invitation",
   description:
-    "You're invited to celebrate Fatema & Mohammed, Saturday, 11 April 2026 · Nashik.",
+    "You're invited to celebrate Fatema & Mohammed, Sunday, 11 April 2027 · Nashik.",
 };
 
 export const viewport: Viewport = {
