@@ -46,10 +46,27 @@ const naskh = Noto_Naskh_Arabic({
   variable: "--font-naskh",
 });
 
+const title = "Fatema & Mohammed · Wedding Invitation";
+const description =
+  "You're invited to celebrate Fatema & Mohammed, Sunday, 11 April 2027 · Nashik.";
+
 export const metadata: Metadata = {
-  title: "Fatema & Mohammed · Wedding Invitation",
-  description:
-    "You're invited to celebrate Fatema & Mohammed, Sunday, 11 April 2027 · Nashik.",
+  metadataBase: new URL("https://fatema-mohammed-ten.vercel.app"),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    siteName: "Fatema & Mohammed",
+    type: "website",
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 export const viewport: Viewport = {
