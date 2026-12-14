@@ -111,7 +111,7 @@ export const invitation = {
       calendarDates: "20260411T133000Z/20260411T163000Z",
       location: "Zakawi Hall, Nashik",
     },
-  ] satisfies Celebration[],
+  ] satisfies Celebration[] as Celebration[],
 };
 
 export function calendarHref(event: Celebration) {
