@@ -53,14 +53,19 @@ export function InvitationCard({
   return (
     <main className="card-arrive flex min-h-svh justify-center bg-[#efe6d4]">
       <div className="invite-sheet relative min-h-svh bg-[#f3ece0] shadow-[0_0_60px_rgba(90,70,30,0.12)]">
-        <div className="pointer-events-none sticky top-0 z-0 h-svh">
-          <img
-            src="/chameli-paper.jpg"
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover"
-          />
+        {/* Zero-height sticky anchors, so the backdrop layers can follow the real
+            screen height (iOS hides its toolbars on scroll) without moving the content. */}
+        <div className="pointer-events-none sticky top-0 z-0 h-0">
+          <div className="absolute inset-x-0 top-0 h-lvh">
+            <img
+              src="/chameli-paper.jpg"
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
         </div>
-        <div className="pointer-events-none sticky top-0 z-30 -mt-[100svh] h-svh">
+        <div className="pointer-events-none sticky top-0 z-30 h-0">
+          <div className="absolute inset-x-0 top-0 h-dvh">
           <Petals />
           <Ornaments />
           {showHint ? (
@@ -84,9 +89,10 @@ export function InvitationCard({
           >
             {playing ? <span className="music-spin grid place-items-center"><NoteIcon /></span> : <PlayIcon />}
           </button>
+          </div>
         </div>
 
-        <div className="relative z-10 -mt-[100svh] pb-[calc(48cqw+1.25rem)]">
+        <div className="relative z-10 pb-[calc(48cqw+1.25rem)]">
           <Reveal className="relative flex min-h-svh flex-col items-center justify-center px-[12cqw] pt-[24cqw] pb-[44cqw] text-center">
             <p className="r font-arabic text-[4cqw] text-[#b19254]">{invitation.arabic}</p>
             <p className="r r-track font-label mt-[4cqw] text-[3.6cqw] tracking-[0.2em] text-[#4f4020]">THE</p>
