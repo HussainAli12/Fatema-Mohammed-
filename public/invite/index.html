@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Served at / by a rewrite in next.config.ts; files live in /public/invite -->
+<base href="/invite/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14295a">
+<title>Fatema &amp; Mohammed · Wedding Invitation</title>
+<meta name="description" content="You're invited to celebrate Fatema &amp; Mohammed, Sunday, 11 April 2027 · Nashik.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:url" content="https://fatema-mohammed-ten.vercel.app/">
+<link rel="canonical" href="https://fatema-mohammed-ten.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fatema &amp; Mohammed">
+<meta property="og:title" content="Fatema &amp; Mohammed · Wedding Invitation">
+<meta property="og:description" content="You're invited to celebrate Fatema &amp; Mohammed, Sunday, 11 April 2027 · Nashik.">
+<meta property="og:image" content="https://fatema-mohammed-ten.vercel.app/invite/og-banner.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Safavid crane dish on indigo cloth beside the names Fatema and Mohammed in gold, Sunday 11 April 2027, Nashik">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fatema &amp; Mohammed · Wedding Invitation">
+<meta name="twitter:description" content="You're invited to celebrate Fatema &amp; Mohammed, Sunday, 11 April 2027 · Nashik.">
+<meta name="twitter:image" content="https://fatema-mohammed-ten.vercel.app/invite/og-banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italianno&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Scheherazade+New:wght@500&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/neel/indigo-fabric.webp">
+<link rel="stylesheet" href="base.css">
+<style>
+  :root {
+    --bg: #14295a; --page: #f6f2ea; --ink: #1c2f5e; --soft: #4f6290;
+    --accent: #2a55a0; --accent-2: #2f8790;
+    --card: rgba(255, 255, 255, .92); --card-line: rgba(42, 85, 160, .3);
+    --card-radius: 4px; --card-shadow: 0 14px 30px rgba(20,41,90,.12);
+    --tile-bg: rgba(255,255,255,.9); --tile-radius: 4px;
+    --btn-bg: #1c2f5e; --btn-ink: #f8f5ee; --btn-radius: 4px; --ghost-bg: #fff;
+    --pill: rgba(226, 233, 244, .9); --pill-ink: #1c2f5e;
+    --hint-bg: #1c2f5e; --hint-ink: #f8f5ee; --music-bg: #fff; --music-ink: #1c2f5e;
+    --font-label: "Tenor Sans", sans-serif; --font-serif: "Libre Caslon Text", serif;
+    --font-script: "Italianno", cursive; --font-arabic: "Scheherazade New", serif; --font-display: "Tenor Sans", sans-serif;
+    --cover-top: 56cqw; --content-bottom: 34cqw;
+  }
+  .stick.back .layer {
+    background: radial-gradient(90% 50% at 50% 40%, rgba(255,255,255,.5), transparent 75%), url("assets/neel/paper.webp") center / cover;
+  }
+  /* Iznik tile borders (blue-and-white panel, V&A) */
+  .band-top, .band-bottom { position: absolute; left: 0; right: 0; height: 7cqw; background: url("assets/neel/iznik-border.webp") center / auto 100% repeat-x; box-shadow: 0 2px 6px rgba(20,41,90,.2); }
+  .band-top { top: 0; border-bottom: 2px solid #1c2f5e; } .band-bottom { bottom: 0; border-top: 2px solid #1c2f5e; }
+  .side { position: absolute; top: 7cqw; bottom: 7cqw; width: 2px; background: #2a55a0; opacity: .55; }
+  .side.sl { left: 3cqw; } .side.sr { right: 3cqw; }
+  /* The cover's Safavid crane dish turns slowly, then scrolls away */
+  #dish-wrap { position: absolute; inset: 0 0 auto; height: 0; z-index: 5; pointer-events: none; }
+  #dish { position: absolute; left: 50%; top: -34cqw; width: 84cqw; margin-left: -42cqw; animation: turn 120s linear infinite;
+    filter: drop-shadow(0 6px 14px rgba(20,41,90,.22)); }
+  @keyframes turn { to { transform: rotate(360deg); } }
+  /* Foot of the page: a 19th-century painting of white lotus */
+  .lotus { position: absolute; bottom: 5.5cqw; width: 24cqw; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(20,41,90,.15)); animation: sway 9s ease-in-out infinite; transform-origin: 50% 100%; }
+  .lotus.ll { left: -5cqw; }
+  .lotus.lr { right: -5cqw; width: 20cqw; animation-delay: -4.5s; }
+  .lotus.lr img { transform: scaleX(-1); }
+  .lotus img { width: 100%; display: block; }
+  @keyframes sway { 50% { transform: rotate(1.5deg); } }
+
+  .cover .huge { font-size: 24cqw; color: var(--ink); line-height: .9; }
+  .cover .names .amp { font-size: 12cqw; color: var(--accent-2); }
+  .blessing .person { font-size: 74px; }
+  .blessing .amp { font-size: 40px; color: var(--accent-2); }
+  .closing .person { font-size: 58px; }
+  .closing .mid { font-size: 44px; }
+  .photo .script { font-size: 32px; }
+  .event { padding-top: 0; }
+  .event .band { display: block; height: 20px; margin: 0 -20px 22px; background: url("assets/neel/iznik-border.webp") center / auto 100% repeat-x; border-bottom: 1px solid #1c2f5e; }
+  .event h3 { font-size: 54px; line-height: 1; }
+  .save-box { background: rgba(255,255,255,.92); border: 1px solid var(--card-line); box-shadow: 0 0 0 5px rgba(255,255,255,.9), 0 0 0 6px rgba(42,85,160,.3); padding: 22px 36px 18px; }
+  .save-box .day-num { color: var(--accent); }
+  .tile .n { color: var(--accent); }
+  .rule { width: 52%; gap: 10px; }
+  .rule img { width: 26px; height: 26px; border-radius: 50%; }
+  .date-pill { border-radius: 4px; }
+  .moments .photo { background: #fff; }
+
+  /* Opening: an indigo-dyed cloth, a parchment scroll on blue-pottery rods, the crane dish as seal */
+  #opening { background: linear-gradient(rgba(10,22,52,.35), rgba(10,22,52,.55)), url("assets/neel/indigo-fabric.webp") center / cover; }
+  .sc-names { position: absolute; top: 7%; left: 0; right: 0; text-align: center; z-index: 5; transition: opacity .6s; }
+  .sc-names .label { font-size: 2.8cqw; letter-spacing: .34em; color: #c9d5ee; }
+  .sc-names .script { font-size: 15cqw; color: #f8f5ee; margin-top: 1cqw; line-height: 1; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+  .sc-names .script em { font-style: normal; color: #9fd3d6; }
+  .is-opening .sc-names { opacity: 0; }
+  .scroll { position: absolute; left: 12cqw; right: 12cqw; top: 26%; bottom: 17%; }
+  .paper { position: absolute; left: 4cqw; right: 4cqw; top: 50%; bottom: 50%; overflow: hidden;
+    background: url("assets/neel/parchment.webp") center / cover; box-shadow: 0 12px 34px rgba(0,0,0,.45);
+    transition: top 1.4s cubic-bezier(.5,0,.2,1) .45s, bottom 1.4s cubic-bezier(.5,0,.2,1) .45s; }
+  .is-opening .paper { top: 3cqw; bottom: 3cqw; }
+  .paper-inner { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; padding: 0 6cqw; }
+  .paper-inner img { width: 34cqw; margin: 0 auto 1cqw; display: block; }
+  .paper-inner .script { font-size: 13cqw; color: var(--ink); line-height: .95; }
+  .paper-inner .label { font-size: 2.5cqw; letter-spacing: .3em; color: var(--soft); margin-top: 3cqw; }
+  .rod { position: absolute; left: 0; right: 0; height: 7cqw; top: 50%; z-index: 3;
+    transition: top 1.4s cubic-bezier(.5,0,.2,1) .45s, margin-top 1.4s cubic-bezier(.5,0,.2,1) .45s; }
+  .rod.rt { margin-top: -7cqw; }
+  .is-opening .rod.rt { top: 0; margin-top: -3.5cqw; }
+  .is-opening .rod.rb { top: 100%; margin-top: -3.5cqw; }
+  .rod .bar { position: absolute; left: 3cqw; right: 3cqw; top: .8cqw; bottom: .8cqw; border-radius: 3cqw; overflow: hidden;
+    background: url("assets/neel/iznik-border.webp") center / auto 100% repeat-x; box-shadow: 0 5px 10px rgba(0,0,0,.45); }
+  .rod .bar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(255,255,255,.45), transparent 40%, rgba(0,0,0,.35)); }
+  .rod .cap { position: absolute; top: 0; width: 6cqw; height: 7cqw; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff1c4, #d4a23e 55%, #7d5410); box-shadow: 0 3px 6px rgba(0,0,0,.4); }
+  .rod .cap.cl { left: 0; } .rod .cap.cr { right: 0; }
+  .seal { position: absolute; left: 50%; top: 50%; width: 28cqw; height: 28cqw; margin: -14cqw 0 0 -14cqw; z-index: 6; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 50%; animation: breathe 2.6s ease-in-out infinite; }
+  .seal img { width: 100%; height: 100%; filter: drop-shadow(0 10px 14px rgba(0,0,0,.5)); }
+  @keyframes breathe { 50% { transform: scale(1.05) rotate(6deg); } }
+  .is-opening .seal { animation: none; transition: transform .5s ease, opacity .4s ease .1s; transform: scale(1.3) rotate(40deg); opacity: 0; }
+  #opening.fade { opacity: 0; }
+  /* ---- Finishing touches: real gold leaf, tile frames, lotus accents ---- */
+  :root { --gold: #a8842f; }
+  .cover .huge, .blessing .person, .closing .person, .save-box .day-num, .cover .names .label {
+    background: url("assets/neel/gold-leaf.webp") center / 260px; -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 1px 0 rgba(90,60,10,.25)); }
+  .cover .names .label { background-size: 180px; }
+  .rule i { height: 2px; background: url("assets/neel/gold-leaf.webp") center / 200px; }
+  .side { width: 2px; opacity: 1; background: url("assets/neel/gold-leaf.webp") center / 40px 300px; }
+  .side::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: #2a55a0; opacity: .5; }
+  .side.sl::after { left: 5px; } .side.sr::after { right: 5px; }
+  .band-top { border-bottom: 3px solid transparent; border-image: url("assets/neel/gold-leaf.webp") 30 stretch; }
+  .band-bottom { border-top: 3px solid transparent; border-image: url("assets/neel/gold-leaf.webp") 30 stretch; }
+  /* Save the date: a plaque framed in Iznik tile, with gold hairlines */
+  .save-box { border: 12px solid transparent; padding: 24px 40px 20px;
+    background: linear-gradient(rgba(255,255,255,.97), rgba(255,255,255,.97)) padding-box, url("assets/neel/iznik-field.webp") border-box center / cover;
+    box-shadow: inset 0 0 0 1px var(--gold), inset 0 0 0 5px #fff, inset 0 0 0 6px rgba(168,132,47,.55), 0 14px 30px rgba(20,41,90,.18); }
+  /* Couple photo: tile-framed, gold hairline */
+  .moments .photo { transform: none; border: 11px solid transparent; padding: 6px;
+    background: linear-gradient(#fff, #fff) padding-box, url("assets/neel/iznik-field.webp") border-box center / cover;
+    box-shadow: inset 0 0 0 1px var(--gold), 0 16px 30px rgba(20,41,90,.22); }
+  .moments .photo.r.in { transform: none; }
+  .moments .photo .script { color: var(--ink); }
+  .event { box-shadow: inset 0 0 0 7px #fff, inset 0 0 0 8px rgba(168,132,47,.55), var(--card-shadow); }
+  .tile { box-shadow: inset 0 3px 0 var(--gold); }
+  .sec-lotus { display: block; width: 64px; margin: 0 auto 8px; filter: drop-shadow(0 4px 5px rgba(20,41,90,.15)); }
+  .monogram { position: relative; width: 116px; height: 116px; margin: 0 auto 6px; }
+  .monogram img { width: 100%; height: 100%; filter: drop-shadow(0 8px 12px rgba(20,41,90,.25)); }
+  .monogram span { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-script); font-size: 25px; color: var(--ink); letter-spacing: -.03em;
+    background: radial-gradient(circle, rgba(255,253,246,.95) 40%, transparent 41%); }
+</style>
+</head>
+<body>
+<div id="opening">
+  <div class="stage">
+    <div class="sc-names">
+      <p class="label">A special invitation awaits</p>
+      <p class="script">Fatema <em>&amp;</em> Mohammed</p>
+    </div>
+    <div class="scroll">
+      <div class="paper">
+        <div class="paper-inner">
+          <img src="assets/neel/lotus.webp" alt="">
+          <p class="script">Fatema<br>&amp; Mohammed</p>
+          <p class="label">Nashik · 11 April 2027</p>
+        </div>
+      </div>
+      <div class="rod rt"><span class="bar"></span><span class="cap cl"></span><span class="cap cr"></span></div>
+      <div class="rod rb"><span class="bar"></span><span class="cap cl"></span><span class="cap cr"></span></div>
+      <button class="seal" type="button" data-open aria-label="Tap the dish to unroll">
+        <img src="assets/neel/crane-dish-sm.webp" alt="">
+      </button>
+    </div>
+    <button class="tap-btn" type="button" data-open style="--hint-bg:#f8f5ee;--hint-ink:#14295a">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0v3.5a6 6 0 0 1-6 6h-.6a5 5 0 0 1-3.9-1.9L4.6 15a1.5 1.5 0 0 1 2.3-1.9L9 15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Tap the dish to unroll
+    </button>
+  </div>
+</div>
+
+<div class="sheet">
+  <div id="dish-wrap"><img id="dish" src="assets/neel/crane-dish.webp" alt=""></div>
+  <div class="stick back"><div class="layer"></div></div>
+  <div class="stick front">
+    <div class="layer">
+      <div class="side sl"></div><div class="side sr"></div>
+      <div class="band-top"></div>
+      <div class="lotus ll"><img src="assets/neel/lotus.webp" alt=""></div>
+      <div class="lotus lr"><img src="assets/neel/lotus.webp" alt=""></div>
+      <div class="band-bottom"></div>
+      <button id="hint" type="button"></button>
+      <button id="music" type="button"></button>
+    </div>
+  </div>
+  <main id="content"></main>
+</div>
+
+<div id="lightbox" hidden></div>
+<audio id="song" src="/wedding-song.mp3" loop preload="auto" playsinline></audio>
+
+<script>
+  window.THEME = {
+    openMs: 2600,
+    rule: '<i></i><img src="assets/neel/crane-dish-sm.webp" alt=""><i></i>',
+    cardTop: '<span class="band" aria-hidden="true"></span>',
+    drift: { count: 0, colors: [] },
+  };
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => {
+      setTimeout(() => document.getElementById("opening")?.classList.add("fade"), 1950);
+    }));
+  });
+  document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+      // Lotus accents above the main section headings
+      document.querySelectorAll(".save .eyebrow, .celebrations > .eyebrow, .moments .eyebrow, .countdown .eyebrow").forEach((el) =>
+        el.insertAdjacentHTML("beforebegin", '<img class="sec-lotus r in" src="assets/neel/lotus.webp" alt="">'));
+      // A crane-dish monogram above the closing names
+      const line = document.querySelector(".closing .closing-line");
+      if (line) line.insertAdjacentHTML("beforebegin", '<div class="monogram r in"><img src="assets/neel/crane-dish-sm.webp" alt=""><span>F&thinsp;&amp;&thinsp;M</span></div>');
+    }, 0);
+  });
+</script>
+<script src="invite.js"></script>
+</body>
+</html>
