@@ -48,7 +48,7 @@ const naskh = Noto_Naskh_Arabic({
 
 const title = "Fatema & Mohammed · Wedding Invitation";
 const description =
-  "You're invited to celebrate Fatema & Mohammed, Sunday, 11 April 2027 · Nashik.";
+  "You're invited to celebrate Fatema & Mohammed, Saturday, 10 April 2027 · Nashik.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://fatema-mohammed-ten.vercel.app"),
